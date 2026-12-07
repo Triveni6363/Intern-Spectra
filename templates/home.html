@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Intern Spectra</h1>
+        <div class="hero-subtitle">Internship & Skill Tracking</div>
+        <hr class="hero-divider">
+        <p class="hero-tagline">
+            Centralized platform for managing student internships, skills, and placement readiness.
+        </p>
+        
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">Student Register</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary btn-large">Student Login</a>
+            <a href="{{ url_for('login') }}?faculty=1" class="btn btn-success btn-large">Faculty Login</a>
+            <a href="{{ url_for('login') }}?placement=1" class="btn btn-warning btn-large">Placement Cell Login</a>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-chart-line"></i>
+                <span>Track Progress</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-certificate"></i>
+                <span>Verify Skills</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <span>Auto Shortlisting</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

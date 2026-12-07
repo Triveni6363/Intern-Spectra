@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Skill Certificate - Intern Spectra{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="back-link">
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="form-container">
+        <div class="form-card">
+            <h2><i class="fas fa-certificate"></i> Upload Skill Certificate</h2>
+            <p class="form-subtitle">Upload certificates to get your skills verified by faculty</p>
+            
+            <form method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Certificate Name <span class="required">*</span></label>
+                    <input type="text" name="certificate_name" required 
+                           placeholder="e.g., Python Certification, AWS Cloud Practitioner">
+                </div>
+
+                <div class="file-upload-section">
+                    <label class="file-upload-label">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Choose Certificate File <span class="required">*</span>
+                        <input type="file" name="certificate_file" accept=".pdf,.png,.jpg,.jpeg" required>
+                    </label>
+                    <div class="file-info">
+                        <small>📄 PDF, PNG, JPG, JPEG (max 5MB)</small>
+                        <br>
+                        <small>Examples: Python Certificate, AWS Certification, Google Data Analytics</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check-circle"></i> Submit for Verification
+                    </button>
+                </div>
+            </form>
+
+            <div class="verification-info">
+                <h4>✅ Verification Process</h4>
+                <div class="steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <span>Upload Certificate</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <span>Faculty Review</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span>Skill Verified ✅</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.required {
+    color: #e74c3c;
+}
+
+.file-upload-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px dashed #3F72AF;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+    transition: all 0.3s ease;
+}
+
+.file-upload-section:hover {
+    border-color: #1F3A5F;
+    background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
+}
+
+.file-upload-label {
+    display: block;
+    padding: 2rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    color: #3F72AF;
+}
+
+.file-upload-label:hover {
+    background: rgba(63, 114, 175, 0.1);
+}
+
+.file-upload-label input[type="file"] {
+    display: none;
+}
+
+.file-info {
+    margin-top: 1rem;
+    color: #666;
+}
+
+.verification-info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #e8f5e8;
+    border-radius: 12px;
+    border-left: 4px solid #2ECC71;
+}
+
+.steps {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+    position: relative;
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ddd;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.step.active .step-number {
+    background: #2ECC71;
+    color: white;
+}
+
+.steps::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 64px;
+    right: 64px;
+    height: 2px;
+    background: #ddd;
+}
+
+@media (max-width: 768px) {
+    .steps {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .steps::before {
+        display: none;
+    }
+}
+</style>
+{% endblock %}

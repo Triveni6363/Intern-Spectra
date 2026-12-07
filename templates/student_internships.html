@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}My Internships{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2>My Internships 💼</h2>
+
+    {% if internships %}
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Duration</th>
+                <th>Mode</th>
+                <th>Report</th>
+                <th>Offer Letter</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in internships %}
+            <tr>
+                <td>{{ i.company }}</td>
+                <td>{{ i.role }}</td>
+                <td>{{ i.duration }}</td>
+                <td>{{ i.mode }}</td>
+
+                <td>
+                    {% if i.report_file %}
+                        <a href="{{ url_for('uploaded_file', upload_type='internship_documents', filename=i.report_file) }}" 
+                           class="btn btn-sm btn-primary" target="_blank">
+                           View
+                        </a>
+                    {% else %}
+                        No File
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if i.offer_letter_file %}
+                        <a href="{{ url_for('uploaded_file', upload_type='internship_documents', filename=i.offer_letter_file) }}" 
+                           class="btn btn-sm btn-primary" target="_blank">
+                           View
+                        </a>
+                    {% else %}
+                        No File
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if i.status == 'approved' %}
+                        <span class="badge bg-success">Approved</span>
+                    {% elif i.status == 'rejected' %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No internships added yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Intern Spectra{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Profile Card -->
+    <div class="profile-card">
+        <div class="profile-header">
+            {% if student.profile_photo and student.profile_photo != 'default.jpg' %}
+                <img src="{{ url_for('uploaded_file', upload_type='profile_photos', filename=student.profile_photo) }}" 
+                     alt="Profile" class="profile-img">
+            {% else %}
+                <div class="profile-img-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+            {% endif %}
+            <form method="POST" action="{{ url_for('upload_profile_photo') }}" enctype="multipart/form-data" class="photo-upload">
+                <input type="file" name="profile_photo" accept="image/*" required>
+                <button type="submit" class="btn btn-sm btn-secondary">Change Photo</button>
+            </form>
+        </div>
+        <h3>{{ student.name }}</h3>
+        <p class="profile-info">{{ student.email }} | {{ student.branch }} | {{ student.year }}</p>
+        {% if is_ready %}
+            <div class="badge badge-success">✅ Placement Ready</div>
+        {% else %}
+            <div class="badge badge-warning">⏳ Complete Requirements</div>
+        {% endif %}
+    </div>
+
+    <!-- Notifications -->
+    {% if notifications %}
+    <div class="notifications">
+        <h4><i class="fas fa-bell"></i> Notifications</h4>
+        {% for notification in notifications %}
+            <div class="notification">{{ notification }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- 🆕 QUICK ACTIONS - Updated with View buttons -->
+    <div class="page-header">
+        <h2><i class="fas fa-tachometer-alt"></i> Quick Actions</h2>
+    </div>
+    <div class="action-buttons">
+        <a href="{{ url_for('add_internship') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Internship
+        </a>
+        <a href="{{ url_for('student_internships') }}" class="btn btn-info">
+            <i class="fas fa-briefcase"></i> View Internships
+        </a>
+        <a href="{{ url_for('upload_skill_certificate') }}" class="btn btn-success">
+            <i class="fas fa-certificate"></i> Upload Certificate
+        </a>
+        <a href="{{ url_for('student_certificates') }}" class="btn btn-warning">
+            <i class="fas fa-file-certificate"></i> View Certificates
+        </a>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="skills-section">
+        <div class="page-header">
+            <h3><i class="fas fa-cogs"></i> Skills</h3>
+        </div>
+        
+        <!-- Add New Skill -->
+        <form method="POST" action="{{ url_for('add_skill') }}" class="add-skill-form">
+            <input type="text" name="skill_name" placeholder="e.g., Python, React, Data Analysis" required>
+            <button type="submit" class="btn btn-sm btn-secondary">Add Skill</button>
+        </form>
+
+        <!-- Current Skills -->
+        <div class="skills-grid">
+            {% for skill in all_skills %}
+            <div class="skill-tag {{ 'verified' if skill.verified else '' }}">
+                {{ skill.skill_name }}
+                {% if skill.verified %}
+                    <i class="fas fa-check-circle"></i>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Skill Roadmap -->
+        {% if recommendations %}
+        <div class="roadmap">
+            <h4>🎯 Recommended Skill Roadmap</h4>
+            <div class="roadmap-path">
+                Python 🐍
+                <span class="arrow">⬇</span>
+                <span class="skill-level">Flask ⚡ → Django 🌐</span>
+                <span class="arrow">⬇</span>
+                Machine Learning 🤖
+            </div>
+            <div class="recommended-skills">
+                {% for rec in recommendations %}
+                    <span class="rec-skill">{{ rec }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Recommended Internships -->
+    {% if internship_recs %}
+    <div class="recommendations">
+        <div class="page-header">
+            <h3><i class="fas fa-briefcase"></i> Recommended Internships</h3>
+        </div>
+        <div class="rec-cards">
+            {% for rec in internship_recs %}
+                <div class="rec-card">{{ rec }}</div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

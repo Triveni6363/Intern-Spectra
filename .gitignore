@@ -1,0 +1,43 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Database files
+instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+*.db
+
+# Uploaded user files
+static/uploads/
+uploads/
+instance/uploads/
+
+# User documents and certificates
+*.pdf
+*.doc
+*.docx
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

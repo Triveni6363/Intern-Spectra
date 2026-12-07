@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Placement Dashboard - Intern Spectra{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ stats.total_students }}</h3>
+            <p>Total Students</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.total_internships }}</h3>
+            <p>Total Internships</p>
+        </div>
+        <div class="stat-card success">
+            <h3>{{ placement_ready_students|length }}</h3>
+            <p>Placement Ready</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.verified_skills }}</h3>
+            <p>Verified Skills</p>
+        </div>
+    </div>
+
+    <!-- Shortlisted Students -->
+    <div class="section">
+        <h3><i class="fas fa-star"></i> Automatically Shortlisted Students</h3>
+        {% if placement_ready_students %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Branch</th>
+                            <th>Verified Skills</th>
+                            <th>Internship Company</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in placement_ready_students %}
+                            <tr>
+                                <td>{{ item.student.name }}</td>
+                                <td>{{ item.student.email }}</td>
+                                <td>{{ item.student.branch }}</td>
+                                <td><strong>{{ item.verified_skills_count }}</strong></td>
+                                <td>{{ item.internship_company }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-users"></i>
+                <p>No students meet placement criteria yet.</p>
+                <small>Criteria: 1+ verified skill AND 1+ approved internship</small>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

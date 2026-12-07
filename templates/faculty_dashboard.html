@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard - Intern Spectra{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ students|length }}</h3>
+            <p>Total Students</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ pending_internships|length }}</h3>
+            <p>Pending Internships</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ pending_certificates|length }}</h3>
+            <p>Pending Certificates</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ all_internships|length }}</h3>
+            <p>Total Internships</p>
+        </div>
+    </div>
+
+    <!-- Pending Internships (Quick Actions) -->
+    {% if pending_internships %}
+    <div class="section">
+        <h3>🔴 Pending Internship Approvals</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Documents</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for internship in pending_internships %}
+                    <tr>
+                        <td>{{ internship.student.name }}<br><small>{{ internship.student.email }}</small></td>
+                        <td><strong>{{ internship.company }}</strong></td>
+                        <td>{{ internship.role }}</td>
+                        <td>
+                            <div class="document-links">
+                                <a href="{{ url_for('uploaded_file', upload_type='internship_documents', filename=internship.report_file) }}" 
+                                   class="doc-link" target="_blank">📄 Report</a>
+                                <a href="{{ url_for('uploaded_file', upload_type='internship_documents', filename=internship.offer_letter_file) }}" 
+                                   class="doc-link" target="_blank">📜 Offer</a>
+                            </div>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('approve_internship', intern_id=internship.id) }}" 
+                               class="btn btn-sm btn-success">✅ Approve</a>
+                            <a href="{{ url_for('reject_internship', intern_id=internship.id) }}" 
+                               class="btn btn-sm btn-warning">❌ Reject</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- All Internships -->
+    <div class="section">
+        <h3>📋 All Internships</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Documents</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for internship in all_internships %}
+                    <tr>
+                        <td>{{ internship.student.name }}</td>
+                        <td>{{ internship.company }}</td>
+                        <td>{{ internship.role }}</td>
+                        <td><span class="status-badge {{ internship.status }}">{{ internship.status.title() }}</span></td>
+                        <td>
+                            <div class="document-links">
+                                <a href="{{ url_for('uploaded_file', upload_type='internship_documents', filename=internship.report_file) }}" 
+                                   class="doc-link" target="_blank">Report</a>
+                                <a href="{{ url_for('uploaded_file', upload_type='internship_documents', filename=internship.offer_letter_file) }}" 
+                                   class="doc-link" target="_blank">Offer</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pending Certificates -->
+    {% if pending_certificates %}
+    <div class="section">
+        <h3>🔴 Pending Certificate Verifications</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Certificate</th>
+                        <th>View File</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cert in pending_certificates %}
+                    <tr>
+                        <td>{{ cert.student.name }}<br><small>{{ cert.student.email }}</small></td>
+                        <td>{{ cert.certificate_name }}</td>
+                        <td>
+                            <a href="{{ url_for('uploaded_file', upload_type='skill_certificates', filename=cert.file_path) }}" 
+                               class="doc-link" target="_blank">
+                                <i class="fas fa-eye"></i> View/Download
+                            </a>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('verify_certificate', cert_id=cert.id) }}" 
+                               class="btn btn-sm btn-success">✅ Verify</a>
+                            <a href="{{ url_for('reject_certificate', cert_id=cert.id) }}" 
+                               class="btn btn-sm btn-warning">❌ Reject</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- All Certificates -->
+    <div class="section">
+        <h3>📋 All Skill Certificates</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Certificate</th>
+                        <th>Status</th>
+                        <th>View File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cert in all_certificates %}
+                    <tr>
+                        <td>{{ cert.student.name }}</td>
+                        <td>{{ cert.certificate_name }}</td>
+                        <td><span class="status-badge {{ cert.verification_status }}">{{ cert.verification_status.title() }}</span></td>
+                        <td>
+                            <a href="{{ url_for('uploaded_file', upload_type='skill_certificates', filename=cert.file_path) }}" 
+                               class="doc-link" target="_blank">Download</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Students with Feedback -->
+    <div class="section">
+        <h3>Students - Add Feedback</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Branch</th>
+                        <th>Year</th>
+                        <th>Feedback</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.branch }}</td>
+                        <td>{{ student.year }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('add_feedback', student_id=student.id) }}" class="feedback-form">
+                                <input type="text" name="feedback" placeholder="Quick feedback..." maxlength="100">
+                                <button type="submit" class="btn btn-sm btn-secondary">Send</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.pending { background: #fff3cd; color: #856404; }
+.status-badge.approved,
+.status-badge.verified { background: #d4edda; color: #155724; }
+.status-badge.rejected { background: #f8d7da; color: #721c24; }
+.status-badge.online { background: #cce5ff; color: #004085; }
+.status-badge.offline { background: #fff3cd; color: #856404; }
+
+.document-links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.doc-link {
+    color: #3F72AF;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.doc-link:hover {
+    background: #3F72AF;
+    color: white;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+}
+</style>
+{% endblock %}

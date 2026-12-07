@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}My Certificates{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2>My Certificates 🎓</h2>
+
+    {% if certificates %}
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Skill</th>
+                <th>Certificate</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cert in certificates %}
+            <tr>
+                <td>{{ cert.skill_name }}</td>
+
+                <td>
+                    {% if cert.file_path %}
+                        <a href="{{ url_for('uploaded_file', upload_type='skill_certificates', filename=cert.file_path) }}" 
+                           class="btn btn-sm btn-primary" target="_blank">
+                           View
+                        </a>
+                    {% else %}
+                        No File
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if cert.status == 'approved' %}
+                        <span class="badge bg-success">Approved</span>
+                    {% elif cert.status == 'rejected' %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No certificates uploaded yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
